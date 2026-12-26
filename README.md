@@ -2,6 +2,8 @@
 
 A toy, in-memory version of how [Neon](https://github.com/neondatabase/neon) branches a Postgres database without copying it. I wrote it to understand the mechanism.
 
+The write-up explains it step by step: [How Neon Branches a Postgres Database Without Copying It](https://avikmukherjee.com/blog/how-neon-branches-postgres).
+
 Postgres has no branch command. Neon branches below Postgres, in its storage layer:
 
 - Every page version is stored under **key@LSN**, as a full page image or as a WAL record (a delta) to apply on top of the previous version.
